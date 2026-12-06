@@ -1,0 +1,4 @@
+# Recipie Club admin lives on recipiesearch.com (same sign-in and data); recipieapp.club/admin shows it under this domain.
+/admin      https://recipiesearch.com/club-admin/        200!
+/admin/*    https://recipiesearch.com/club-admin/:splat  200!
+/api/*      https://recipiesearch.com/api/:splat         200!
