@@ -1,4 +1,14 @@
-# Recipie Club admin lives on recipiesearch.com (same sign-in and data); recipieapp.club/admin shows it under this domain.
-/admin      https://recipiesearch.com/club-admin/        200!
-/admin/*    https://recipiesearch.com/club-admin/:splat  200!
-/api/*      https://recipiesearch.com/api/:splat         200!
+# Business pages and the admin live in the recipie-search project (same data, sign-in and alerts);
+# recipieapp.club shows them under its own address.
+/join        https://recipiesearch.com/club/join/        200!
+/join/*      https://recipiesearch.com/club/join/:splat  200!
+/anchor      https://recipiesearch.com/club/anchor/      200!
+/anchor/*    https://recipiesearch.com/club/anchor/:splat  200!
+/proposal    https://recipiesearch.com/club/proposal/    200!
+/proposal/*  https://recipiesearch.com/club/proposal/:splat  200!
+/club/*      https://recipiesearch.com/club/:splat       200!
+/styles.css  https://recipiesearch.com/styles.css        200!
+/brand/*     https://recipiesearch.com/brand/:splat      200!
+/admin       https://recipiesearch.com/club-admin/        200!
+/admin/*     https://recipiesearch.com/club-admin/:splat  200!
+/api/*       https://recipiesearch.com/api/:splat         200!

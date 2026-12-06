@@ -2,9 +2,15 @@
 // Usage: <div class="rc-apps" data-current="search|points|club" data-src="rs"></div> then <script src="apps.js" defer></script>
 (function () {
   const T = {
-    en: { title: 'Recipie apps', search: ['Recipie Search', 'Find what to do nearby'], points: ['Recipie Points', 'Earn 10–20% back, spend it locally'], club: ['Recipie Club', 'For businesses · practice mode'], next: ['Where we open next', 'Ask for your area'], here: 'You’re here' },
-    hi: { title: 'Recipie ऐप्स', search: ['Recipie Search', 'आस-पास क्या करें, खोजें'], points: ['Recipie Points', '10–20% वापस कमाएँ, लोकल खर्च करें'], club: ['Recipie Club', 'व्यवसायों के लिए · अभ्यास मोड'], next: ['आगे कहाँ खुलेगा', 'अपने इलाके के लिए कहें'], here: 'आप यहाँ हैं' },
-    te: { title: 'Recipie యాప్‌లు', search: ['Recipie Search', 'దగ్గర్లో ఏం చేయాలో కనుగొనండి'], points: ['Recipie Points', '10–20% తిరిగి సంపాదించి, స్థానికంగా ఖర్చు చేయండి'], club: ['Recipie Club', 'వ్యాపారాల కోసం · ప్రాక్టీస్ మోడ్'], next: ['తర్వాత ఎక్కడ తెరుస్తాం', 'మీ ప్రాంతం కోసం అడగండి'], here: 'మీరు ఇక్కడ ఉన్నారు' },
+    en: { title: 'Recipie apps', search: ['Recipie Search', 'Find what to do nearby'], points: ['Recipie Points', 'Earn 10–20% back, spend it locally'], club: ['Recipie Club', 'For businesses: join, partner, grow'], next: ['Where we open next', 'Ask for your area'], here: 'You’re here' },
+    hi: { title: 'Recipie ऐप्स', search: ['Recipie Search', 'आस-पास क्या करें, खोजें'], points: ['Recipie Points', '10–20% वापस कमाएँ, लोकल खर्च करें'], club: ['Recipie Club', 'व्यवसायों के लिए: जुड़ें, साझेदारी करें, बढ़ें'], next: ['आगे कहाँ खुलेगा', 'अपने इलाके के लिए कहें'], here: 'आप यहाँ हैं' },
+    te: { title: 'Recipie యాప్‌లు', search: ['Recipie Search', 'దగ్గర్లో ఏం చేయాలో కనుగొనండి'], points: ['Recipie Points', '10–20% తిరిగి సంపాదించి, స్థానికంగా ఖర్చు చేయండి'], club: ['Recipie Club', 'వ్యాపారాల కోసం: చేరండి, భాగస్వామ్యం, ఎదగండి'], next: ['తర్వాత ఎక్కడ తెరుస్తాం', 'మీ ప్రాంతం కోసం అడగండి'], here: 'మీరు ఇక్కడ ఉన్నారు' },
+  };
+  // each product's own app icon; 'next' keeps a plain map-pin
+  const LOGO = {
+    search: 'https://recipiesearch.com/brand/apple-touch-icon.png',
+    points: 'https://recipiepoints.com/assets/symbol.png',
+    club: 'https://recipieapp.club/assets/club-icon-180.png',
   };
   const ICON = {
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -24,6 +30,8 @@
 .rc-pop a.on{background:#FBE3D9}
 .rc-pop .ic{grid-row:1/3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#22150F;color:#F5A524}
 .rc-pop .ic svg{width:22px;height:22px}
+.rc-pop .ic.logo{background:none;overflow:hidden;box-shadow:0 1px 3px rgba(30,20,10,.18)}
+.rc-pop .ic.logo img{width:40px;height:40px;display:block;border-radius:12px}
 .rc-pop b{font-weight:700}.rc-pop small{color:#6f5f55;font-size:13px}
 .rc-pop .here{font-size:11px;font-weight:700;color:#B8321C;margin-left:6px}
 @media (prefers-color-scheme:dark){.rc-pop{background:#2A1B13;color:#F3EFEA;border-color:#4A362B}.rc-pop h2,.rc-pop small{color:#CDBFB5}.rc-pop a:hover{background:#3A2A20}.rc-pop a.on{background:#4A1D14}.rc-pop .here{color:#FF8A6E}}`;
@@ -37,7 +45,7 @@
     const render = () => {
       const t = T[lang()];
       btn.setAttribute('aria-label', t.title);
-      pop.innerHTML = `<h2>${t.title}</h2>` + ['search', 'points', 'club', 'next'].map(k => `<a role="menuitem" href="${links[k]}" class="${k === cur ? 'on' : ''}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span><b>${t[k][0]}${k === cur ? `<span class="here">${t.here}</span>` : ''}</b><small>${t[k][1]}</small></a>`).join('');
+      pop.innerHTML = `<h2>${t.title}</h2>` + ['search', 'points', 'club', 'next'].map(k => `<a role="menuitem" href="${links[k]}" class="${k === cur ? 'on' : ''}">${LOGO[k] ? `<span class="ic logo"><img src="${LOGO[k]}" alt="" width="40" height="40" loading="lazy"></span>` : `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`}<b>${t[k][0]}${k === cur ? `<span class="here">${t.here}</span>` : ''}</b><small>${t[k][1]}</small></a>`).join('');
     };
     const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
     btn.addEventListener('click', e => { e.stopPropagation(); if (pop.hidden) { render(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); } else close(); });
